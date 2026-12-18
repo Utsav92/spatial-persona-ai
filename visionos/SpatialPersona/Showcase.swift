@@ -212,7 +212,7 @@ struct ShowcaseView: View {
                 let prod = ProductController(); await prod.build(); d.product = prod
                 prod.assembly.content.scale = [4.8, 4.8, 4.8]; prod.assembly.content.position = [0, -0.0226 * 4.8, 0]
                 prod.assembly.rig.position = center; world.addChild(prod.assembly.rig)
-                model.autoExpand = true; model.expansionTarget = 0; model.expansion = 0; model.lidOpen = 0; model.clipEnabled = false; model.lighting = .studio
+                model.autoExpand = true; model.expansionTarget = 0; model.expansion = 0; model.lidOpen = 0; model.clipEnabled = false; model.lighting = .sunset
                 // avatars on an arc behind/around the CAD
                 let xs: [Float] = [-1.08, -0.54, 0.54, 1.08], zs: [Float] = [-1.55, -1.78, -1.78, -1.55]
                 for (j, pe) in script.people.enumerated() {
