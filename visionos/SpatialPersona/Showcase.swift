@@ -7,11 +7,12 @@ import Observation
 struct ShowcaseScript: Decodable {
     struct Person: Decodable { var asset: String; var name: String; var role: String; var voice: String; var pan: Float }
     struct Clip: Decodable { var on: Bool?; var axis: Int?; var from: Float?; var to: Float?; var dur: Double? }
-    struct Action: Decodable { var ghost: Bool?; var exp: Float?; var lid: Float?; var light: String?; var clip: Clip?; var yaw: Float? }
+    struct Action: Decodable { var hide: [String]?; var ghost: Bool?; var exp: Float?; var lid: Float?; var light: String?; var clip: Clip?; var yaw: Float? }
     struct Line: Decodable {
         var i: Int; var speaker: Int; var t0: Double; var t1: Double; var text: String; var chip: String
         var action: Action?; var audio: String; var weights: [String: [Float]]; var focus: [String]?
     }
+    var product: String?; var title: String?
     var fps: Double; var total: Double; var start: Double; var people: [Person]; var lines: [Line]
 }
 
@@ -38,12 +39,14 @@ final class ShowcaseDriver {
     private var players: [AVAudioPlayer] = []
     private var clip: (t0: Double, dur: Double, from: Float, to: Float)?
     private var lidTarget: Float = 0
+    private let closedTilt: Float = Float(UserDefaults.standard.string(forKey: "closedtilt") ?? "") ?? 0.0     // debug: -closedtilt 0.0 / -0.5
+    private var yawTarget: Float = 0, yawNow: Float = 0      // radians; 180 deg shows the back (camera plateau)
     private var ghosted: [(ModelEntity, [any RealityKit.Material])] = []
     /// Glass-like see-through case shells so the internals read through them (clipping / cutaway scenes).
     private func setGhost(_ on: Bool) {
         if !on { for (e, m) in ghosted { e.model?.materials = m }; ghosted = []; return }
         guard ghosted.isEmpty else { return }
-        for p in product.assembly.parts where ["top_enclosure", "bottom_enclosure"].contains(p.name) {
+        for p in product.assembly.parts where product.ghostParts.contains(p.name) {
             func walk(_ e: Entity) {
                 if let me = e as? ModelEntity, var mc = me.model {
                     ghosted.append((me, mc.materials))
@@ -64,14 +67,15 @@ final class ShowcaseDriver {
     init(script: ShowcaseScript, state: ShowcaseState, model: AppModel, center: SIMD3<Float>) { self.script = script; self.state = state; self.model = model; self.center = center }
 
     static func load() -> ShowcaseScript? {
-        guard let dir = Bundle.main.url(forResource: "SampleAssets", withExtension: nil)?.appendingPathComponent("showcase"),
+        let name = UserDefaults.standard.string(forKey: "showcase") ?? "showcase-iphone"     // -showcase showcase  => the AirPods demo
+        guard let dir = Bundle.main.url(forResource: "SampleAssets", withExtension: nil)?.appendingPathComponent(name),
               let d = try? Data(contentsOf: dir.appendingPathComponent("script.json")) else { return nil }
         return try? JSONDecoder().decode(ShowcaseScript.self, from: d)
     }
 
     func begin(playAudio: Bool) {
         start = Date().addingTimeInterval(-UserDefaults.standard.double(forKey: "showcaseskip"))      // debug: -showcaseskip <seconds>
-        guard playAudio, let dir = Bundle.main.url(forResource: "SampleAssets", withExtension: nil)?.appendingPathComponent("showcase") else { return }
+        guard playAudio, let dir = Bundle.main.url(forResource: "SampleAssets", withExtension: nil)?.appendingPathComponent(UserDefaults.standard.string(forKey: "showcase") ?? "showcase-iphone") else { return }
         try? AVAudioSession.sharedInstance().setCategory(.playback); try? AVAudioSession.sharedInstance().setActive(true)
         for l in script.lines {
             guard let p = try? AVAudioPlayer(contentsOf: dir.appendingPathComponent(l.audio)) else { continue }
@@ -100,7 +104,14 @@ final class ShowcaseDriver {
         if let c = clip { let u = Float(max(0, min(1, (t - c.t0) / max(0.01, c.dur)))); model.clipPos = c.from + (c.to - c.from) * (u * u * (3 - 2 * u)) }
         model.lidOpen += (lidTarget - model.lidOpen) * 0.06
         // turntable on the CAD + emphasis pulse on the part being explained
-        product.assembly.rig.orientation = simd_quatf(angle: Float(0.55 * sin(t * 0.32)), axis: [0, 1, 0])
+        yawNow += (yawTarget - yawNow) * 0.035
+        let eo = max(0, min(1, model.expansion)); let easeOpen = eo * eo * (3 - 2 * eo)
+        let swing: Float = product.kind == .iphone ? 0.30 : 0.55
+        let yaw = simd_quatf(angle: yawNow + (product.kind == .iphone ? -0.62 * easeOpen : 0) + Float(Double(swing) * sin(t * 0.32)), axis: [0, 1, 0])
+        // closed iPhone stands upright facing the viewer (90 deg); as it opens it leans back so the stack reads (about 29 deg)
+        let e = max(0, min(1, model.expansion)); let ease = e * e * (3 - 2 * e)
+        let tilt = product.kind == .iphone ? simd_quatf(angle: .pi * (closedTilt + 0.06 * ease), axis: [1, 0, 0]) : simd_quatf(angle: 0, axis: [1, 0, 0])
+        product.assembly.rig.orientation = yaw * tilt
         for p in product.assembly.parts {
             let on = state.focus.contains(p.name) && model.expansion > 0.3
             let k = ObjectIdentifier(p); if baseScale[k] == nil { baseScale[k] = p.scale }
@@ -113,7 +124,7 @@ final class ShowcaseDriver {
             let i = state.focus.firstIndex(of: name) ?? 0
             let side: Float = (name == "bud_left" || i % 2 == 1) ? -1 : 1
             let c = pl.part.visualBounds(relativeTo: nil).center
-            pl.label.position = [center.x + side * 0.27, c.y, center.z + 0.12]
+            pl.label.position = [center.x + side * (product.kind == .iphone ? 0.23 : 0.27), c.y, center.z + 0.12]
         }
         // avatars: lips from the per-line viseme tracks, gaze toward whoever is talking, listeners smile
         for (j, a) in avatars.enumerated() {
@@ -136,7 +147,9 @@ final class ShowcaseDriver {
     private func apply(_ a: ShowcaseScript.Action, at t: Double) {
         if let e = a.exp { model.autoExpand = true; model.expansionTarget = e }
         if let l = a.lid { lidTarget = l }
+        if let y = a.yaw { yawTarget = y * .pi / 180 }
         if let g = a.ghost { setGhost(g) }
+        if let h = a.hide { for p in product.assembly.parts { p.isEnabled = !h.contains(p.name) } }
         if let n = a.light, let p = LightingPreset(rawValue: n) { model.lighting = p }
         if let c = a.clip {
             if let on = c.on { model.clipEnabled = on; if !on { clip = nil } }
@@ -192,7 +205,7 @@ struct ControlBar: View {
             Image(systemName: state.done ? "arrow.counterclockwise" : "play.fill")
             ProgressView(value: min(1, max(0, state.t / script.total))).frame(width: 340)
             Text(state.title).font(.callout.weight(.medium))
-            Text("AI-generated personas").font(.caption).foregroundStyle(.secondary)
+            Text(script.product == "iphone" ? "Unofficial demo · not affiliated with Apple · AI-generated personas" : "AI-generated personas").font(.caption).foregroundStyle(.secondary)
         }.padding(.horizontal, 26).padding(.vertical, 14).glassBackgroundEffect()
     }
 }
@@ -207,10 +220,11 @@ struct ShowcaseView: View {
             RealityView { content, att in
                 let center: SIMD3<Float> = [0, 1.50, -1.45]
                 let d = ShowcaseDriver(script: script, state: state, model: model, center: center); driver = d
+                if let t = script.title { state.title = t }
                 let world = Entity(); content.add(world)
                 // CAD
-                let prod = ProductController(); await prod.build(); d.product = prod
-                prod.assembly.content.scale = [4.8, 4.8, 4.8]; prod.assembly.content.position = [0, -0.0226 * 4.8, 0]
+                let prod = ProductController(kind: script.product == "iphone" ? .iphone : .airpods); await prod.build(); d.product = prod
+                let ps = prod.contentScale; prod.assembly.content.scale = [ps, ps, ps]; prod.assembly.content.position = [0, (prod.kind == .iphone ? -0.0044 : -0.0226) * ps, 0]
                 prod.assembly.rig.position = center; world.addChild(prod.assembly.rig)
                 model.autoExpand = true; model.expansionTarget = 0; model.expansion = 0; model.lidOpen = 0; model.clipEnabled = false; model.lighting = .sunset
                 // avatars on an arc behind/around the CAD
@@ -219,11 +233,12 @@ struct ShowcaseView: View {
                     guard let asset = model.assets.first(where: { $0.manifest.id == pe.asset }) else { continue }
                     let c = AvatarController(asset: asset); c.fixedRep = .mesh; c.follower = true; c.withHair = false; c.assetRef = asset
                     await c.build()
-                    let home: SIMD3<Float> = [xs[j], 1.32, zs[j]]; d.homes.append(home)
+                    let xi = 3 - j                       // positions interchanged: left-to-right is now Priya, Kenji, Marcus, Maya
+                    let home: SIMD3<Float> = [xs[xi], 1.32, zs[xi]]; d.homes.append(home)
                     c.root.scale = [1.4, 1.4, 1.4]; c.root.position = home - [0, 0.17 * 1.4, 0]
                     c.root.components.set(ImageBasedLightReceiverComponent(imageBasedLight: prod.assembly.light.iblEntity))
                     world.addChild(c.root); d.avatars.append(c)
-                    if let tag = att.entity(for: "name\(j)") { tag.position = [xs[j], 1.02, zs[j] + 0.2]; tag.scale = [1.7, 1.7, 1.7]; tag.components.set(BillboardComponent()); world.addChild(tag) }
+                    if let tag = att.entity(for: "name\(j)") { tag.position = [xs[xi], 1.02, zs[xi] + 0.2]; tag.scale = [1.7, 1.7, 1.7]; tag.components.set(BillboardComponent()); world.addChild(tag) }
                 }
                 if let e = att.entity(for: "caption") { e.position = [0, 1.10, -1.1]; e.components.set(BillboardComponent()); world.addChild(e) }
                 if let e = att.entity(for: "bar") { e.position = [0, 1.92, -1.5]; e.components.set(BillboardComponent()); world.addChild(e) }

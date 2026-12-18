@@ -184,7 +184,7 @@ final class Assembly: TransformSource {
     /// Apple's autoexpansion recipe: weight each sub-assembly by its bounding-box volume, compute the weighted position variance along x/y/z, expand along the largest.
     /// Parts are ranked along that axis (ties within `tol` share a rank) and spread by `gap` per rank.  Returns the chosen axis and the per-axis variances.
     @discardableResult
-    func configureAutoExpansion(gap: Float, tol: Float = 0.003) -> (axis: Int, variance: SIMD3<Float>) {
+    func configureAutoExpansion(gap: Float, tol: Float = 0.003, forceAxis: Int? = nil, order: [String]? = nil) -> (axis: Int, variance: SIMD3<Float>) {
         var vol: [Float] = [], ctr: [SIMD3<Float>] = []
         for p in parts {
             let b = p.visualBounds(recursive: true, relativeTo: content)
@@ -194,10 +194,14 @@ final class Assembly: TransformSource {
         for (v, c) in zip(vol, ctr) { mean += c * v / wsum }
         var variance = SIMD3<Float>.zero
         for (v, c) in zip(vol, ctr) { let d = c - mean; variance += d * d * v / wsum }
-        let axis = variance.x >= variance.y && variance.x >= variance.z ? 0 : (variance.y >= variance.z ? 1 : 2)
-        let order = ctr.indices.sorted { ctr[$0][axis] < ctr[$1][axis] }
+        let axis = forceAxis ?? (variance.x >= variance.y && variance.x >= variance.z ? 0 : (variance.y >= variance.z ? 1 : 2))
+        let sorted = ctr.indices.sorted { ctr[$0][axis] < ctr[$1][axis] }
         var rank = [Int](repeating: 0, count: parts.count); var r = 0; var last = -Float.infinity
-        for i in order { if ctr[i][axis] - last > tol { r += 1 }; last = ctr[i][axis]; rank[i] = r }
+        for i in sorted { if ctr[i][axis] - last > tol { r += 1 }; last = ctr[i][axis]; rank[i] = r }
+        if let order {   // explicit stacking order (layer names, bottom to top); unnamed parts keep their positional rank
+            for (k, n) in order.enumerated() { if let i = parts.firstIndex(where: { $0.name == n }) { rank[i] = k + 1 } }
+            r = order.count
+        }
         let mid = Float(r + 1) / 2
         for (i, p) in parts.enumerated() {
             var d = SIMD3<Float>.zero; d[axis] = Float(rank[i]) - mid; dir[ObjectIdentifier(p)] = d

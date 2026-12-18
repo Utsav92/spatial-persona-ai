@@ -17,3 +17,8 @@ Research prototype: consented portrait/video → Google **GNM** head fit → tex
 - Lip sync has no accuracy metric; the video's audio is mixed offline and aligned to the recording by caption timing.
 - Not in this repo (too large / not ours): `third_party_gnm/` (clone google/gnm), the four ~80 MB `gaussians_4d.spg4` files and `runs/` (regenerate with the pipeline), the Python venv.
 - Licences: check `docs/DATASETS_AND_LICENSES.md` before reuse. Optional SMPL-X body needs your own licensed weights (not built).
+
+
+## iPhone 18 Pro product tour (unofficial demo)
+
+`docs/demo/SpatialPersona_iPhone18Pro_Showcase.mp4` (3:15): four AI-generated personas present an iPhone 18 Pro marketing walkthrough. Specs quoted come from Apple's published announcement and tech-specs pages (Sept 2026). The model is a **procedural approximation** (`product/make_iphone.py`) at Apple's published outer size; the internal layers are illustrative and it is **not Apple CAD**. Not affiliated with Apple. Simulator-recorded only.
