@@ -1,0 +1,101 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B6481E95F245E6FBF037677E = {isa = PBXBuildFile; fileRef = 8F7A30D8B3A7D72DDC7D3157; };
+		61FFBCE55DCCBF85396C1F73 = {isa = PBXBuildFile; fileRef = 329AE3A475745BC57A674DD3; };
+		8EEEDCB1E0CDABD7F5015334 = {isa = PBXBuildFile; fileRef = 1887C0B117D6EE6C0DC2B26B; };
+		F445C2C06F14C91E80DF4670 = {isa = PBXBuildFile; fileRef = 18608D6760AE1A196EACC592; };
+		0D277F7A360A5D12C8A27D36 = {isa = PBXBuildFile; fileRef = 1AE3BFF65CAB93E33F306D60; };
+		12393EA2C27231AC6075404C = {isa = PBXBuildFile; fileRef = 08E2054764C3583782D7DEFF; };
+		5236974117C2BFF18833B4FE = {isa = PBXBuildFile; fileRef = A336976A10CC6CA836AF549C; };
+		DD80679D9B2E2BAEB13220F1 = {isa = PBXBuildFile; fileRef = 89ABA623303DFF20E4E1E7D0; };
+		3D617BC9974F7F7FE2711385 = {isa = PBXBuildFile; fileRef = 0182A59A07CE9BD59A78D6BD; };
+		54F045963E8BC98AD9677C24 = {isa = PBXBuildFile; fileRef = CBE419D396029211EE921CC2; };
+		1659F71E8392C6F11E13A75E = {isa = PBXBuildFile; fileRef = 20CC5E0F6F9A7F1441452E92; };
+		5B485E1285E8DB2DED573E2F = {isa = PBXBuildFile; fileRef = B4CA6B90FC2FDB43154BA17E; };
+		EEAC075ABAB5F5A2B5EE0BF3 = {isa = PBXBuildFile; fileRef = D691AA830785DF9D80457DF7; };
+		B54447BA9048EB2E0778399C = {isa = PBXBuildFile; fileRef = AC2E492828CBF4E67F538D3F; };
+		B05DDA76F4DB08B78EA633ED = {isa = PBXBuildFile; fileRef = 2EA9A87B67EB821E8888CFB6; };
+		614588806BC651723E9C58D6 = {isa = PBXBuildFile; fileRef = 1CDA6296906F4AAB86676014; };
+		ACEF0D14F2618932A4009D86 = {isa = PBXBuildFile; fileRef = 124CA9BC5B6923FBF456604E; };
+		610092F650BB53FEB69E2C27 = {isa = PBXBuildFile; fileRef = 70B2E43FFCA8CB04BD7C6E66; };
+		DC507D0F12042865B77AE105 = {isa = PBXBuildFile; fileRef = CD2F9CB0ECED6EBC661EA54A; };
+		C738401F96C2883E4E9B560F = {isa = PBXBuildFile; fileRef = D5A906C98DC669272C5FA713; };
+		2F32AAE5AF357A6E212E2F16 = {isa = PBXBuildFile; fileRef = 4DDACF680853983080FF0ADD; };
+		DCB5039E1B8D057334E9C8BE = {isa = PBXBuildFile; fileRef = 32BB636196F91ED59D7A4919; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		8F7A30D8B3A7D72DDC7D3157 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		329AE3A475745BC57A674DD3 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Assembly.swift; sourceTree = "<group>"; };
+		1887C0B117D6EE6C0DC2B26B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetLoader.swift; sourceTree = "<group>"; };
+		18608D6760AE1A196EACC592 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarController.swift; sourceTree = "<group>"; };
+		1AE3BFF65CAB93E33F306D60 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Collaboration.swift; sourceTree = "<group>"; };
+		08E2054764C3583782D7DEFF = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompositorSplatSpace.swift; sourceTree = "<group>"; };
+		A336976A10CC6CA836AF549C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		89ABA623303DFF20E4E1E7D0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveView.swift; sourceTree = "<group>"; };
+		0182A59A07CE9BD59A78D6BD = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lighting.swift; sourceTree = "<group>"; };
+		CBE419D396029211EE921CC2 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalSplatView.swift; sourceTree = "<group>"; };
+		20CC5E0F6F9A7F1441452E92 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductController.swift; sourceTree = "<group>"; };
+		B4CA6B90FC2FDB43154BA17E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Showcase.swift; sourceTree = "<group>"; };
+		D691AA830785DF9D80457DF7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialPersonaApp.swift; sourceTree = "<group>"; };
+		AC2E492828CBF4E67F538D3F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplatMesh.swift; sourceTree = "<group>"; };
+		2EA9A87B67EB821E8888CFB6 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncCore.swift; sourceTree = "<group>"; };
+		1CDA6296906F4AAB86676014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Talk.swift; sourceTree = "<group>"; };
+		124CA9BC5B6923FBF456604E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		70B2E43FFCA8CB04BD7C6E66 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveQuality.swift; sourceTree = "<group>"; };
+		CD2F9CB0ECED6EBC661EA54A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaussianSet.swift; sourceTree = "<group>"; };
+		D5A906C98DC669272C5FA713 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplatRenderer.swift; sourceTree = "<group>"; };
+		4DDACF680853983080FF0ADD = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplatShaders.swift; sourceTree = "<group>"; };
+		707A1B8AA6F495C9BF6658C2 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		32BB636196F91ED59D7A4919 = {isa = PBXFileReference; lastKnownFileType = folder; path = SampleAssets; sourceTree = "<group>"; };
+		D6E4A9B6646C62FC48BAA6DD = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpatialPersona.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0666F0ACDEED38D4CD9084AD = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AAE3C71672121C2397F9F81F = {isa = PBXGroup; children = (8B13BCADB249DBAF20C40681, E3FF44992949D6759554B7AE, 4FA33076EAECEB132DE7726D); sourceTree = "<group>"; };
+		8B13BCADB249DBAF20C40681 = {isa = PBXGroup; children = (8F7A30D8B3A7D72DDC7D3157,329AE3A475745BC57A674DD3,1887C0B117D6EE6C0DC2B26B,18608D6760AE1A196EACC592,1AE3BFF65CAB93E33F306D60,08E2054764C3583782D7DEFF,A336976A10CC6CA836AF549C,89ABA623303DFF20E4E1E7D0,0182A59A07CE9BD59A78D6BD,CBE419D396029211EE921CC2,20CC5E0F6F9A7F1441452E92,B4CA6B90FC2FDB43154BA17E,D691AA830785DF9D80457DF7,AC2E492828CBF4E67F538D3F,2EA9A87B67EB821E8888CFB6,1CDA6296906F4AAB86676014,124CA9BC5B6923FBF456604E,707A1B8AA6F495C9BF6658C2,32BB636196F91ED59D7A4919); path = SpatialPersona; sourceTree = "<group>"; };
+		E3FF44992949D6759554B7AE = {isa = PBXGroup; children = (70B2E43FFCA8CB04BD7C6E66,CD2F9CB0ECED6EBC661EA54A,D5A906C98DC669272C5FA713,4DDACF680853983080FF0ADD); path = SplatRenderer; sourceTree = "<group>"; };
+		4FA33076EAECEB132DE7726D = {isa = PBXGroup; children = (D6E4A9B6646C62FC48BAA6DD); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		058DE92451763E137316DF3A = {isa = PBXNativeTarget; buildConfigurationList = B3E99C95820A695EF3C00378; buildPhases = (1952A01898073D1E561B9B4F, 0666F0ACDEED38D4CD9084AD, 00639C71BA1DBDE84DB84B3E); buildRules = (); dependencies = (); name = SpatialPersona; productName = SpatialPersona; productReference = D6E4A9B6646C62FC48BAA6DD; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4DC844ABCCFC0D132D087C1C = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600;}; buildConfigurationList = 1A0ABDB1258088E584FB0BB6; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = AAE3C71672121C2397F9F81F; productRefGroup = 4FA33076EAECEB132DE7726D; projectDirPath = ""; projectRoot = ""; targets = (058DE92451763E137316DF3A); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00639C71BA1DBDE84DB84B3E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (DCB5039E1B8D057334E9C8BE); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1952A01898073D1E561B9B4F = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B6481E95F245E6FBF037677E,61FFBCE55DCCBF85396C1F73,8EEEDCB1E0CDABD7F5015334,F445C2C06F14C91E80DF4670,0D277F7A360A5D12C8A27D36,12393EA2C27231AC6075404C,5236974117C2BFF18833B4FE,DD80679D9B2E2BAEB13220F1,3D617BC9974F7F7FE2711385,54F045963E8BC98AD9677C24,1659F71E8392C6F11E13A75E,5B485E1285E8DB2DED573E2F,EEAC075ABAB5F5A2B5EE0BF3,B54447BA9048EB2E0778399C,B05DDA76F4DB08B78EA633ED,614588806BC651723E9C58D6,ACEF0D14F2618932A4009D86,610092F650BB53FEB69E2C27,DC507D0F12042865B77AE105,C738401F96C2883E4E9B560F,2F32AAE5AF357A6E212E2F16); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		95687AFB5D9A2A9FA39038F9 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SDKROOT = xros; SUPPORTED_PLATFORMS = "xros xrsimulator"; XROS_DEPLOYMENT_TARGET = 26.0; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 7; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ONLY_ACTIVE_ARCH = YES; GCC_OPTIMIZATION_LEVEL = 0;}; name = Debug; };
+		18D210029CBC7CD338B855CD = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SDKROOT = xros; SUPPORTED_PLATFORMS = "xros xrsimulator"; XROS_DEPLOYMENT_TARGET = 26.0; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 7; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_COMPILATION_MODE = wholemodule;}; name = Release; };
+		3017D911EFCEB27D1DE6A92B = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = ai.spatialpersona.app; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = SpatialPersona/Info.plist; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Spatial Persona"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = SpatialPersona/SpatialPersona.entitlements; CODE_SIGN_IDENTITY = "-"; CODE_SIGNING_ALLOWED = NO; SWIFT_EMIT_LOC_STRINGS = YES; ENABLE_PREVIEWS = YES;}; name = Debug; };
+		822050D9AE3C47F54BEE71B8 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = ai.spatialpersona.app; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = SpatialPersona/Info.plist; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Spatial Persona"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.1.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = SpatialPersona/SpatialPersona.entitlements; CODE_SIGN_IDENTITY = "-"; CODE_SIGNING_ALLOWED = NO; SWIFT_EMIT_LOC_STRINGS = YES; ENABLE_PREVIEWS = YES;}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A0ABDB1258088E584FB0BB6 = {isa = XCConfigurationList; buildConfigurations = (95687AFB5D9A2A9FA39038F9, 18D210029CBC7CD338B855CD); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B3E99C95820A695EF3C00378 = {isa = XCConfigurationList; buildConfigurations = (3017D911EFCEB27D1DE6A92B, 822050D9AE3C47F54BEE71B8); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 4DC844ABCCFC0D132D087C1C;
+}

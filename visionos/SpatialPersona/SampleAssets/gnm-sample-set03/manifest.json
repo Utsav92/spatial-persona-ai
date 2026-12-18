@@ -1,0 +1,117 @@
+{
+ "id": "gnm-sample-set03",
+ "title": "GNM sample 03 (synthetic Veo face)",
+ "fps": 10.0,
+ "frames": 100,
+ "counts": {
+  "vertices": 17821,
+  "triangles": 35324,
+  "gaussians": 39809,
+  "points": 250000
+ },
+ "provenance": {
+  "kind": "synthetic (AI-generated), official GNM sample data",
+  "license": "Apache-2.0",
+  "consent": "AI-generated synthetic subject; no real person depicted."
+ },
+ "notes": [
+  "Observed: face surface visible in the video, fitted by the official GNM Prediction stack (GLR+GMR+Fitter), one shared identity for the whole clip.",
+  "Inferred: GNM anatomical prior for the whole head surface, teeth/tongue/eyes interior, ears and neck; colour of surface regions not visible in frame 0 is copied from the nearest observed point (confidence 0.1).",
+  "Hair, background and clothing are NOT reconstructed (GNM Head has no hair); training loss is restricted to the fitted-mesh silhouette.",
+  "Monocular input: novel viewpoints far from the camera are extrapolation, not measurement.",
+  "Landmark panel: glr. Depth panel: rendered from the fitted mesh, not sensor depth."
+ ],
+ "ablation": [
+  {
+   "name": "init_only (frame-0 colour projection, no training)",
+   "psnr": 23.292586898803712,
+   "ssim": 0.8632546126842499,
+   "temporal_err": 0.020722387358546257
+  },
+  {
+   "name": "mesh-bound",
+   "psnr": 30.698906040191652,
+   "ssim": 0.9581647217273712,
+   "temporal_err": 0.013736691325902939
+  },
+  {
+   "name": "mesh-bound + deformation net",
+   "psnr": 32.26650438308716,
+   "ssim": 0.9652260184288025,
+   "temporal_err": 0.012892909348011017
+  },
+  {
+   "name": "mesh-bound + deformation net + temporal reg.",
+   "psnr": 31.04842891693115,
+   "ssim": 0.958852568268776,
+   "temporal_err": 0.013220811262726784
+  }
+ ],
+ "training_curve": [
+  {
+   "iter": 1,
+   "psnr": 25.508953094482422
+  },
+  {
+   "iter": 100,
+   "psnr": 27.474262237548828
+  },
+  {
+   "iter": 200,
+   "psnr": 28.11724090576172
+  },
+  {
+   "iter": 300,
+   "psnr": 30.25233268737793
+  },
+  {
+   "iter": 400,
+   "psnr": 34.44980239868164
+  },
+  {
+   "iter": 500,
+   "psnr": 32.969024658203125
+  },
+  {
+   "iter": 600,
+   "psnr": 31.84711265563965
+  },
+  {
+   "iter": 700,
+   "psnr": 33.56357192993164
+  },
+  {
+   "iter": 800,
+   "psnr": 34.41150665283203
+  }
+ ],
+ "metrics_note": "Masked PSNR/SSIM on 20 held-out frames (every 5th frame, never used for training) of the SAME clip from the SAME camera: a temporal-interpolation test, not a novel-view or novel-identity test. Resolution 192x240. Single run, single seed. No LPIPS, no 3D error (no ground truth).",
+ "files": [
+  "animation.json",
+  "binding.bin",
+  "blendshapes.bin",
+  "depth.png",
+  "frames_verts.bin",
+  "gaussians_4d.spg4",
+  "gaussians_static.ply",
+  "head.glb",
+  "head.obj",
+  "head.usdz",
+  "head_animated.usdc",
+  "head_texture.png",
+  "head_textured.glb",
+  "head_textured.mtl",
+  "head_textured.obj",
+  "head_textured.usdz",
+  "input_frame.jpg",
+  "landmarks.jpg",
+  "landmarks_frame0.npy",
+  "mesh.bin",
+  "mesh_overlay.jpg",
+  "mesh_uv.bin",
+  "params.npz",
+  "pointcloud.pcd",
+  "pointcloud.ply",
+  "pointcloud.xyz"
+ ]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>UIApplicationSceneManifest</key><dict>
+    <key>UIApplicationSupportsMultipleScenes</key><true/>
+    <key>UISceneConfigurations</key><dict/>
+  </dict>
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+  <key>NSMicrophoneUsageDescription</key><string>Used only by the optional live conversational avatar module to listen to your voice. Audio is processed on this device unless you configure a remote model.</string>
+  <key>NSCameraUsageDescription</key><string>Used only by the optional live facial-animation mode to track your own face. Frames never leave the device.</string>
+  <key>NSWorldSensingUsageDescription</key><string>Used to place the digital human in your room and let you walk around it.</string>
+  <key>NSHandsTrackingUsageDescription</key><string>Used for optional hand-based avatar interaction.</string>
+</dict></plist>

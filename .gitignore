@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+.DS_Store
+# build + caches
+visionos/build/
+visionos/DerivedData/
+**/xcuserdata/
+# external: clone https://github.com/google/gnm here (Apache-2.0); weights not redistributed
+third_party_gnm/
+# heavy / regenerable pipeline output (Gaussian files are ~80 MB each; rebuild with the pipeline)
+runs/
+*.spg4
+*.pkl
+*.npy
+*.log
+# generated demo accessory (python scripts/make_hair.py regenerates; hair is OFF in the demo)
+visionos/SpatialPersona/SampleAssets/*/hair.bin
+visionos/SpatialPersona/SampleAssets/*/hair_streaks.png
+# keep the offline demo audio mix
+!runs/showcase/
+runs/*
+!runs/showcase/
+runs/showcase/*
+!runs/showcase/showcase_mix.wav
